@@ -4,7 +4,7 @@
 
 围绕两类客户服务场景的全栈应用实践，重点展示 Python 后端、RAG、工具调用、业务检查与结果保存。
 
-[保险顾问](project-one/README.md) · [电商售后](project-two/README.md) · [技术架构](docs/architecture.md) · [验证摘要](docs/evaluation.md) · [资料与来源](SOURCES.md)
+[保险顾问](project-one/README.md) · [电商售后](project-two/README.md) · [技术架构](docs/architecture.md) · [验证摘要](docs/evaluation.md) · [性能实测](docs/performance.md) · [资料与来源](SOURCES.md)
 
 <p align="center">
   <img src="assets/portfolio-cover.svg" alt="AI应用项目集：保险条款检索与解释、电商售后工具执行" width="100%">
