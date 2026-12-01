@@ -1,37 +1,50 @@
-# AI 应用项目集
+# RAG 与 Agent 应用项目
 
-**保险顾问查资料、解释条款；电商售后 Agent 查订单、补信息、保存草稿。**
+**一个帮助用户看懂保险条款，一个帮助客服处理学习机故障工单。**
 
-围绕两类客户服务场景的全栈应用实践，重点展示 Python 后端、RAG、工具调用、业务检查与结果保存。
+两个项目都采用 Python 后端与 React 前端分离。模型负责理解问题、选择工具和提出建议，程序负责访问范围、版本、调用预算和保存；需要确认的业务动作交给人。
 
-[保险顾问](project-one/README.md) · [电商售后](project-two/README.md) · [技术架构](docs/architecture.md) · [验证摘要](docs/evaluation.md) · [性能实测](docs/performance.md) · [资料与来源](SOURCES.md)
+[保险顾问](project-one/README.md) · [学习机故障工单](workorder/README.md) · [架构与分工](docs/architecture.md) · [验证结果与边界](docs/evaluation.md) · [学习计划](learning/plan.md) · [面试口述](learning/interview/workorder.md) · [资料来源](SOURCES.md)
 
-<p align="center">
-  <img src="assets/portfolio-cover.svg" alt="AI应用项目集：保险条款检索与解释、电商售后工具执行" width="100%">
-</p>
+## 两个项目分别解决什么问题
 
-## 两个项目，一眼看懂
+| 项目 | 用户输入与系统输出 | 重点能力 |
+|---|---|---|
+| **保险顾问与条款核验 Agent** | 用户确认产品和条款版本后提问；系统给出条款解释、原文依据或明确拒答/追问 | 可信 RAG：父子分块、混合召回、重排、版本隔离；独立核验检查遗漏和拒答，必要时退回一次 |
+| **学习机故障工单 Agent** | 客服录入“拍照功能闪退”等问题；后台分析后，把分类、建议和来源写回同一张工单 | 可靠业务执行：异步事件、工具调用、SOP 按需加载、幂等、版本冲突和失败恢复 |
 
-| 项目 | 业务场景 | 关键实践 |
-| --- | --- | --- |
-| [保险顾问 Agent](project-one/README.md) | 查询产品，确认资料版本，解释条款并展示原文依据；支持文本 PDF 导入 | 父子分块、混合检索、重排、版本隔离、证据核验、SSE 与检查点 |
-| [电商售后处理 Agent](project-two/README.md) | 根据问题追问缺项，查询本人订单与规则，生成待审核工单草稿 | 单 Agent 工具选择、业务校验、原子保存、请求幂等、并发与中断保护 |
+保险顾问关注“解释有没有依据、条件有没有漏”；工单项目关注“建议怎样可靠进入业务流程、重复和迟到结果怎样处理”。两者的区别不靠 Agent 数量。
 
-## 技术分工
+## 先看一条最容易理解的业务链
 
-| 层次 | 技术与职责 |
-| --- | --- |
-| 交互与 API | React、TypeScript、Ant Design；FastAPI、Pydantic 提供接口与字段校验 |
-| 模型与工具 | LangGraph 组织有界工具循环，百炼 Qwen 负责理解、选择工具与生成结果 |
-| 资料检索 | 项目一使用 Milvus、BM25、RRF、Embedding 与 Reranker，子块召回后还原父章节 |
-| 状态与业务 | SQLAlchemy、PostgreSQL / SQLite；账号归属、版本检查、事务保存与故障处理 |
+```mermaid
+flowchart LR
+    A[客服录入故障] --> B[立即保存工单]
+    B --> C[后台提取信息并诊断]
+    C --> D[建议与来源写回工单]
+    D --> E[客服确认后程序派单]
+    E --> F[人工关单 经验待审核]
+```
 
-## 建议阅读顺序
+这是业务流程示意，不是生产运行截图。模型不能自己派单、关单或退款。
 
-1. 看两份项目介绍，了解用户场景、当前能力和真实问题。
-2. 看[技术架构](docs/architecture.md)，了解模型、工具和程序分别负责什么。
-3. 看[验证摘要](docs/evaluation.md)，区分真实生成、专项修复、程序回归和保留响应回放。
+## 当前技术分工
 
-本仓库提供项目介绍、架构与验证摘要。项目一基于提供的保险顾问课程主干适配，完整实现包含课程代码，未在此分发；课程采用与工程加固范围见[资料与来源](SOURCES.md)。
+| 层次 | 保险顾问 | 学习机故障工单 |
+|---|---|---|
+| 前端与接口 | React、TypeScript、Ant Design；FastAPI、Pydantic | React、TypeScript、Ant Design；FastAPI、Pydantic |
+| Agent | LangGraph 顾问与独立核验；持久 Checkpointer、SSE | LangGraph 内容提取与诊断；诊断自主使用只读工具和固定版本 SOP |
+| 检索 | Milvus、BM25、RRF、父子块、Reranker | Milvus 检索已审核经验，Embedding/Reranker 真实适配与独立预算 |
+| 数据与执行 | SQLAlchemy、PostgreSQL；请求幂等与版本检查 | SQLAlchemy、MySQL；事务 outbox、Kafka、执行租约和结果版本检查 |
 
-[GitHub 主页](https://github.com/longevitywxz)
+当前新工单实测基础设施为 MySQL 8.0.46、Kafka 4.1.2、Milvus Standalone 2.6.9。Redis 已做连接检查，尚未参与业务；未使用 A2A。角色间通过 LangGraph 状态交接，Kafka 负责业务事件的异步投递。
+
+## 验证怎样读
+
+- **程序验证：** 保险顾问本轮完整套件 148 项通过、0 跳过；工单业务 88 项、评测预算 21 项通过。这些使用显式脚本模型/本地 HTTP 替身，证明的是控制流程和故障保护。
+- **真实组件：** 工单已连接实际 MySQL、Kafka 与 Milvus，检查重复消费、旧版本、晚返回、审核和索引隔离，不能据此写成真实诊断准确率。
+- **真实语义：** 保险首次 6 题严格 3/6；职责修复后只复验旧 3 题，严格 2/3，仍有证据组缺口，不能合成 6/6。新工单首轮程序断言 6/8、定向 1/2，语义仍有额外推断和误拦；[逐项结果](docs/evaluation.md)区分程序检查与助手语义审阅。
+
+旧电商售后成绩和十万商品向量实验都有自己的数据与范围，不能算作新工单的质量或最大承载量。[验证口径](docs/evaluation.md) · [历史记录](records/history-20261201.md) · [历史组件性能实验](docs/performance.md)
+
+本仓库只公开自写介绍、图示和可公开的验证摘要；不分发实现源码、课程正文、原始日志或运行凭据。项目一采用课程主干并适配扩展；工单参考公开文章的业务思想，从头实现一条受控闭环。[来源与公开范围](SOURCES.md)
