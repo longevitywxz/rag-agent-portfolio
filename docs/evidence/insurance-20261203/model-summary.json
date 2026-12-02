@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-03",
+  "scope": "Qwen Agent-core regression with local CPU retrieval adapter",
+  "original": {
+    "dense_child_single": {
+      "tasks": 10,
+      "strict_pass": 3,
+      "graph_completed": 10,
+      "http_requests": 20,
+      "case_ids": [
+        "P1T001",
+        "P1T006",
+        "P1T008",
+        "P1T010",
+        "P1T015",
+        "P1T018",
+        "P1T020",
+        "P1T032",
+        "P1T043",
+        "P1T047"
+      ]
+    },
+    "hybrid_parent_rerank_collaborative": {
+      "tasks": 10,
+      "strict_pass": 2,
+      "graph_completed": 2,
+      "http_requests": 42,
+      "case_ids": [
+        "P1T001",
+        "P1T006",
+        "P1T008",
+        "P1T010",
+        "P1T015",
+        "P1T018",
+        "P1T020",
+        "P1T032",
+        "P1T043",
+        "P1T047"
+      ]
+    },
+    "hybrid_parent_rerank_single": {
+      "tasks": 10,
+      "strict_pass": 3,
+      "graph_completed": 9,
+      "http_requests": 20,
+      "case_ids": [
+        "P1T001",
+        "P1T006",
+        "P1T008",
+        "P1T010",
+        "P1T015",
+        "P1T018",
+        "P1T020",
+        "P1T032",
+        "P1T043",
+        "P1T047"
+      ]
+    }
+  },
+  "repair": {
+    "hybrid_parent_rerank_collaborative": {
+      "tasks": 6,
+      "strict_pass": 3,
+      "graph_completed": 3,
+      "http_requests": 24,
+      "case_ids": [
+        "P1T001",
+        "P1T006",
+        "P1T008",
+        "P1T010",
+        "P1T043",
+        "P1T047"
+      ]
+    },
+    "hybrid_parent_rerank_single": {
+      "tasks": 10,
+      "strict_pass": 4,
+      "graph_completed": 10,
+      "http_requests": 20,
+      "case_ids": [
+        "P1T001",
+        "P1T006",
+        "P1T008",
+        "P1T010",
+        "P1T015",
+        "P1T018",
+        "P1T020",
+        "P1T032",
+        "P1T043",
+        "P1T047"
+      ]
+    }
+  },
+  "shared_six_before": {
+    "hybrid_parent_rerank_collaborative": {
+      "tasks": 6,
+      "strict_pass": 2,
+      "graph_completed": 2,
+      "http_requests": 23,
+      "case_ids": [
+        "P1T001",
+        "P1T006",
+        "P1T008",
+        "P1T010",
+        "P1T043",
+        "P1T047"
+      ]
+    }
+  },
+  "cost": {
+    "cumulativeActualHttpDispatches": 126,
+    "cumulativeReservedRequests": 126,
+    "cumulativeReservedCny": "7.56",
+    "actualBilledCny": "not_reconciled_with_vendor_bill",
+    "oldLedgerClosedAndUnchanged": true
+  },
+  "limits": {
+    "http": 160,
+    "reserved_cny": "9.60"
+  },
+  "raw_sha256": {
+    "first_results": "3c43212968a4b660eb97f5e6b0afeae54b96c2718dea50a20c9f18b331ed7b0f",
+    "repair_results": "1145d70e2fbcf992d39d1b071e719d34cf35f3cde43ab0b911d6b524d78142ba"
+  },
+  "quality_limit": "Known-case regression, not expert evaluation, unseen generalization or production business A/B. New single4/10 includes2 answer cases and2 correct unknown-fact refusals."
+}
