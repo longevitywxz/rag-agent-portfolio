@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-03",
+  "scope": "existing quality fixes only; no new business features",
+  "phase1": {
+    "fixed_known:current_single": {
+      "tasks": 18,
+      "passed": 16,
+      "requests": 36
+    },
+    "fixed_paired:baseline_single": {
+      "tasks": 1,
+      "passed": 1,
+      "requests": 2
+    },
+    "fresh_paired:baseline_single": {
+      "tasks": 6,
+      "passed": 4,
+      "requests": 12
+    },
+    "fresh_paired:current_single": {
+      "tasks": 6,
+      "passed": 5,
+      "requests": 12
+    },
+    "fixed_dual_paired:baseline_collaborative": {
+      "tasks": 2,
+      "passed": 1,
+      "requests": 7
+    },
+    "fixed_dual_paired:current_collaborative": {
+      "tasks": 2,
+      "passed": 2,
+      "requests": 7
+    }
+  },
+  "final": {
+    "final_known:current_single": {
+      "tasks": 6,
+      "passed": 4,
+      "requests": 12
+    },
+    "final_fresh_paired:baseline_single": {
+      "tasks": 3,
+      "passed": 3,
+      "requests": 6
+    },
+    "final_fresh_paired:current_single": {
+      "tasks": 3,
+      "passed": 3,
+      "requests": 6
+    }
+  },
+  "receipts": [
+    {
+      "closed": true,
+      "preflight": false,
+      "actualHttpDispatches": 76,
+      "recordedHttpOutcomes": 76,
+      "nativeProviderAuditCount": 76,
+      "auditAgreement": true,
+      "reservedRequests": 76,
+      "conservativeReservedCny": "4.56",
+      "actualBilledCny": "not_reconciled",
+      "tasksPlanned": 35,
+      "tasksAttempted": 35,
+      "selection_sha256": "cc0aa26a0a5c53086513cfb9dd033504ea9446a2413952bd0239768c050a6eef"
+    },
+    {
+      "closed": true,
+      "preflight": false,
+      "actualHttpDispatches": 24,
+      "recordedHttpOutcomes": 24,
+      "nativeProviderAuditCount": 24,
+      "auditAgreement": true,
+      "reservedRequests": 24,
+      "conservativeReservedCny": "1.44",
+      "actualBilledCny": "not_reconciled",
+      "tasksPlanned": 12,
+      "tasksAttempted": 12,
+      "selection_sha256": "beb29826fc0b25894cfa2a40e05eda734b7545ad5ce85fa2deb308bc11bad23b",
+      "parent_reserved_requests": 76,
+      "overall_reserved_requests": 100,
+      "overall_reserved_cny": "6.00",
+      "overall_max_requests": 120,
+      "overall_max_cny": "7.20"
+    }
+  ],
+  "total_requests": 100,
+  "total_reserved_cny": "6.00",
+  "actual_bill": "not_reconciled",
+  "exact_display_non_whitespace_characters": {
+    "P1T008": {
+      "previous": 317,
+      "phase1": 94,
+      "final": 280
+    },
+    "P1N004": {
+      "previous": 264,
+      "phase1": 221,
+      "final": 221
+    }
+  },
+  "final_frozen_sha256": "beb29826fc0b25894cfa2a40e05eda734b7545ad5ce85fa2deb308bc11bad23b",
+  "limits": [
+    "known final6 are targeted regression, not a new full18 evaluation",
+    "final new3: two answerable, one refusal; both versions3/3; no gain shown",
+    "first new6 saw free retrieval before model generation, not full-pipeline blind testing",
+    "assistant nonexpert nonblind semantic review",
+    "T010 and R002 remain found-but-not-used/wrong-workflow failures",
+    "redundancy reduction not stable across generations",
+    "only four original diagnostic PDF pages visually checked;990-page character conservation is not semantic proof"
+  ],
+  "cases": [
+    {
+      "case_id": "P1T001",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T006",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T008",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T010",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T015",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T018",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T020",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T032",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T043",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T047",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N001",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N002",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N003",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N004",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N005",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N006",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N007",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N008",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fixed_known",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T032",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fixed_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R001",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R001",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R002",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fresh_paired",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R002",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fresh_paired",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R003",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R003",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R004",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R004",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fresh_paired",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R005",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R005",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R006",
+      "stage": 1,
+      "variant": "current_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R006",
+      "stage": 1,
+      "variant": "baseline_single",
+      "split": "fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T032",
+      "stage": 1,
+      "variant": "baseline_collaborative",
+      "split": "fixed_dual_paired",
+      "strictPass": false,
+      "requests": 4
+    },
+    {
+      "case_id": "P1T032",
+      "stage": 1,
+      "variant": "current_collaborative",
+      "split": "fixed_dual_paired",
+      "strictPass": true,
+      "requests": 4
+    },
+    {
+      "case_id": "P1N002",
+      "stage": 1,
+      "variant": "baseline_collaborative",
+      "split": "fixed_dual_paired",
+      "strictPass": true,
+      "requests": 3
+    },
+    {
+      "case_id": "P1N002",
+      "stage": 1,
+      "variant": "current_collaborative",
+      "split": "fixed_dual_paired",
+      "strictPass": true,
+      "requests": 3
+    },
+    {
+      "case_id": "P1T008",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T010",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_known",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1T032",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N004",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1N008",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_known",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1R002",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_known",
+      "strictPass": false,
+      "requests": 2
+    },
+    {
+      "case_id": "P1F001",
+      "stage": 2,
+      "variant": "baseline_single",
+      "split": "final_fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1F001",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1F002",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1F002",
+      "stage": 2,
+      "variant": "baseline_single",
+      "split": "final_fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1F003",
+      "stage": 2,
+      "variant": "baseline_single",
+      "split": "final_fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    },
+    {
+      "case_id": "P1F003",
+      "stage": 2,
+      "variant": "current_single",
+      "split": "final_fresh_paired",
+      "strictPass": true,
+      "requests": 2
+    }
+  ]
+}
