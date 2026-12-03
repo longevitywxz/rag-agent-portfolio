@@ -1,0 +1,79 @@
+{
+  "status": "final_evidence_summary",
+  "date": "2026-12-03",
+  "project": "insurance_advisor",
+  "scope": "Known repair checks, held-out clause pairs and strict cached-output replay are reported separately",
+  "initial_real_run": {
+    "tasks": 42,
+    "supplier_requests": 87,
+    "conservative_reserved_cny": "5.22",
+    "ledger_closed": true,
+    "known_three_repeats": {
+      "T010": {"baseline_business_passes": 2, "candidate_business_passes": 3, "attempts_each": 3},
+      "R002": {"baseline_business_passes": 0, "candidate_business_passes": 3, "attempts_each": 3},
+      "T008": {"baseline_business_passes": 2, "candidate_business_passes": 0, "attempts_each": 3},
+      "N004": {"baseline_business_passes": 0, "candidate_business_passes": 1, "attempts_each": 3}
+    }
+  },
+  "message_view_followup": {
+    "tasks": 20,
+    "supplier_requests": 43,
+    "conservative_reserved_cny": "2.58",
+    "ledger_closed": true,
+    "heldout_clause_pairs": {"questions": 4, "pre_business_passes": 1, "post_business_passes": 1},
+    "current_internal_structure_id_errors": 0,
+    "T008_collaboration_completed": false
+  },
+  "cached_output_replay": {
+    "known_outputs": 8,
+    "original_business_passes": 4,
+    "postprocessed_business_passes": 8,
+    "supplier_requests": 0,
+    "is_new_generation": false,
+    "is_generalization_evidence": false,
+    "original_failures_preserved": true
+  },
+  "final_codec_generation": {
+    "tasks": 3,
+    "max_supplier_requests": 10,
+    "max_conservative_reserved_cny": "0.60",
+    "actual_supplier_requests": 10,
+    "conservative_reserved_cny": "0.60",
+    "ledger_closed": true,
+    "independent_integrity_pass": true,
+    "independent_integrity_checks_passed": 132,
+    "final_business_passes": 2,
+    "business_results": {
+      "T010_single": {"requests": 2, "raw_schema_valid": true, "selector_normalization_needed": false, "definition_focus_needed": false, "business_pass": true},
+      "N004_single": {"requests": 2, "raw_schema_valid": false, "selector_normalization_needed": true, "definition_focus_needed": true, "business_pass": true},
+      "T008_collaborative": {"requests": 6, "final_answer_completed": false, "business_pass": false, "failure": "Reviewer added unsupported alternative-document requirements, then the six-call cap was reached; not merely one missing extra call"}
+    }
+  },
+  "family_budget": {
+    "max_supplier_requests": 140,
+    "actual_supplier_requests": 140,
+    "recorded_http_outcomes": 140,
+    "native_provider_audit_count": 140,
+    "audit_agreement": true,
+    "max_conservative_reserved_cny": "8.40",
+    "conservative_reserved_cny": "8.40",
+    "actual_billed_cny": "not_reconciled",
+    "all_ledgers_closed": true,
+    "old_ledgers_preserved": true,
+    "additional_calls_planned": false
+  },
+  "run_cardinality": {"task_attempts": 65, "unique_questions": 18, "answerable_unique_questions": 15, "unknown_unique_questions": 3, "attempts_are_not_independent_questions": true},
+  "program_regression": {"passed": 404, "skipped": 13, "subtests_passed": 152, "is_model_quality_score": false},
+  "pdf": {"old_pinned_pypdf": "5.1.0", "actual_and_current_pinned_pypdf": "6.21.4", "fingerprint_includes_parser_version": true, "seen_pdf_ingestion_comparisons": 3, "source_slices_exactly_verified": 250, "prior_character_conservation_pages": 990, "pages_in_independent_corpus": 990, "all_pages_manually_verified": false, "old_parse_and_indexes_automatically_overwritten": false, "new_parse_requires_reimport_and_fingerprint_confirmation": true, "existing_milvus_indexes_revectorized_or_rebuilt_this_round": false},
+  "release": {"final_snapshot_merged_into_current_project": true, "overall_accuracy_improvement_claim": false, "generalization_improvement_claim": false, "resume_metric_gate_met": false, "formal_resume_and_pdf_unchanged": true},
+  "limits": [
+    "Nonexpert source-based review; no real customer traffic or expert annotation",
+    "Wrong workflow selection and repeated already-submitted materials remain on held-out clauses",
+    "Shared production PDF packer sorts the bound product full text on CPU and packs complete units; model input remains within the evidence budget",
+    "No gain is attributed to Embedding, Reranker or Milvus performance; these are not live Milvus/HTTP/SSE capacity tests",
+    "Independent Amazon ESCI / IVF_SQ8 measurements are not insurance answer accuracy",
+    "T008 collaboration remains unfinished and includes reviewer overreach",
+    "Existing parse and indexes are not automatically overwritten; no revectorization, existing Milvus index rebuild or new Milvus load test was performed"
+  ],
+  "public_content": "Summary only; no full policy text, implementation source, credentials, raw model logs or private ledgers"
+}
