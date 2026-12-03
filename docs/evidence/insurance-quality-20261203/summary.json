@@ -1,0 +1,509 @@
+{
+  "date": "2026-12-03",
+  "fixed_single": {
+    "passed": 9,
+    "total": 10,
+    "requests": 20,
+    "execution_failed": 0
+  },
+  "fixed_collaborative": {
+    "passed": 6,
+    "total": 6,
+    "requests": 21,
+    "execution_failed": 0
+  },
+  "new_single_baseline": {
+    "passed": 6,
+    "total": 8,
+    "requests": 16,
+    "execution_failed": 0
+  },
+  "new_single_current": {
+    "passed": 8,
+    "total": 8,
+    "requests": 16,
+    "execution_failed": 0
+  },
+  "new_collaborative_baseline": {
+    "passed": 2,
+    "total": 3,
+    "requests": 9,
+    "execution_failed": 1
+  },
+  "new_collaborative_current": {
+    "passed": 3,
+    "total": 3,
+    "requests": 9,
+    "execution_failed": 0
+  },
+  "historical_fixed_single": {
+    "passed": 4,
+    "total": 10
+  },
+  "historical_common_collaborative": {
+    "passed": 3,
+    "total": 6
+  },
+  "retrieval": {
+    "dev_known": {
+      "candidate": {
+        "questions": 20,
+        "complete": 20,
+        "groups_hit": 62,
+        "groups_total": 62
+      },
+      "bm25": {
+        "questions": 20,
+        "complete": 19,
+        "groups_hit": 56,
+        "groups_total": 62
+      }
+    },
+    "fixed_known": {
+      "candidate": {
+        "questions": 42,
+        "complete": 42,
+        "groups_hit": 113,
+        "groups_total": 113
+      },
+      "bm25": {
+        "questions": 42,
+        "complete": 32,
+        "groups_hit": 99,
+        "groups_total": 113
+      }
+    },
+    "new_holdout": {
+      "candidate": {
+        "questions": 6,
+        "complete": 6,
+        "groups_hit": 26,
+        "groups_total": 26
+      },
+      "bm25": {
+        "questions": 6,
+        "complete": 5,
+        "groups_hit": 23,
+        "groups_total": 26
+      }
+    },
+    "validation_known": {
+      "candidate": {
+        "questions": 24,
+        "complete": 21,
+        "groups_hit": 71,
+        "groups_total": 75
+      },
+      "bm25": {
+        "questions": 24,
+        "complete": 20,
+        "groups_hit": 67,
+        "groups_total": 75
+      }
+    }
+  },
+  "receipt": {
+    "closed": true,
+    "preflight": false,
+    "actualHttpDispatches": 91,
+    "recordedHttpOutcomes": 91,
+    "nativeProviderAuditCount": 91,
+    "auditAgreement": true,
+    "reservedRequests": 91,
+    "conservativeReservedCny": "5.46",
+    "actualBilledCny": "not_reconciled",
+    "tasksPlanned": 38,
+    "tasksAttempted": 38,
+    "selection_sha256": "14f92fcaa2a0543d67796755ad858bfdd0378afd64b7b147348a1216753212bc"
+  },
+  "source_freeze_sha256": "14f92fcaa2a0543d67796755ad858bfdd0378afd64b7b147348a1216753212bc",
+  "scope": "Course secondary development; public clauses; developer nonexpert cases; CPU retrieval adapter and real Qwen graph; not live customer or production SLO",
+  "remaining": [
+    "P1T032 found evidence but missed termination cash-value refund in final answer",
+    "PDF column/footnote reading order affects readability",
+    "Unnecessary evidence in some correct answers",
+    "Small nonexpert holdout; no proof collaborative quality better than single"
+  ],
+  "cases": [
+    {
+      "case_id": "P1T001",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T006",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T008",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T010",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T015",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T018",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T020",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T032",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": false,
+      "requests": 2,
+      "renderedCoverage": 0.75
+    },
+    {
+      "case_id": "P1T043",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1T047",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1T001",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T006",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T008",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 4,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T010",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 4,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1T043",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1T047",
+      "split": "fixed_known",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 4,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1N001",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N001",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N002",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N002",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N003",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": false,
+      "requests": 2,
+      "renderedCoverage": 0.0
+    },
+    {
+      "case_id": "P1N003",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N004",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N004",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N005",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": false,
+      "requests": 2,
+      "renderedCoverage": 0.0
+    },
+    {
+      "case_id": "P1N005",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N006",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N006",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N007",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1N007",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1N008",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1N008",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "single",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 2,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1N001",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N001",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N002",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N002",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": 1.0
+    },
+    {
+      "case_id": "P1N007",
+      "split": "new_paired",
+      "version": "current",
+      "coordination": "collaborative",
+      "status": "executed",
+      "strictPass": true,
+      "requests": 3,
+      "renderedCoverage": null
+    },
+    {
+      "case_id": "P1N007",
+      "split": "new_paired",
+      "version": "baseline",
+      "coordination": "collaborative",
+      "status": "failed",
+      "strictPass": false,
+      "requests": 3,
+      "renderedCoverage": null
+    }
+  ]
+}
