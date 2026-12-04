@@ -2,7 +2,9 @@
 
 当前项目一请先看[跨页条件、流程与输出协议复验](insurance-quality-20261203-r3.md)：已知题有改善，新4题业务仍1/4→1/4；最后3项2/3，N004需要后处理、T008协作仍失败。下文旧保险轮次明确保留为历史，不拼成当前整体正确率。
 
-[首页](../README.md) · [保险顾问](../project-one/README.md) · [学习机工单](../workorder/README.md) · [架构](architecture.md) · [历史记录](../records/history-20261201.md)
+[首页](../README.md) · [保险顾问](../project-one/README.md) · [设备售后诊断](../workorder/README.md) · [架构](architecture.md) · [历史记录](../records/history-20261201.md)
+
+2026 年 12 月 4 日增加了 [打印机 Memory Wiki 小样本验收](paper-memory-20261204.md)。该成绩单独评价纸张尺寸故障的历史核对项。
 
 更新日期：2026-12-03（工单部分保留12月1日原验证）。
 
