@@ -29,3 +29,7 @@
 | 旧电商界面截图 | 实际旧 React 教学界面；不是当前学习机项目截图，也不是模型质量证明 |
 
 验证摘要依据实现环境保留的分阶段结果、原始模型输出、程序测试、组件连通和独立审查。真实生成、保留输出回放、脚本模型与 hash 向量分别报告。历史内容保留在[历史记录](records/history-20261201.md)，当前分数与边界见[验证摘要](docs/evaluation.md)。
+
+## 2026 年 12 月 10 日公开源码
+
+两个独立仓库 insurance-agentic-rag 与 aftercare-agent-harness 已公开。保险采用自写公开适配，不分发无许可课程包和前端；历史结果与公开树重新验收分开，详情见各仓库 docs/source-and-license.md 与 docs/evaluation.md。
