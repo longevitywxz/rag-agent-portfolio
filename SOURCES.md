@@ -1,35 +1,13 @@
-# 资料来源与公开范围
+# 资料来源与许可范围
 
-[首页](README.md) · [保险顾问](project-one/README.md) · [学习机工单](workorder/README.md) · [当前验证](docs/evaluation.md)
+[作品集](README.md) · [实验索引](docs/evaluation.md)
 
-本仓库只提供自写项目介绍、流程示意和可公开验证摘要。不发布实现源码、课程正文、原始运行日志、服务器地址/目录、真实密钥或客户数据。
+## 保险顾问
 
-## 项目一：课程主干与工程扩展
+历史实验在课程工程基础上扩展。公开版使用自写适配和构造条款。课程包、保险原文和用户资料均不随仓库分发。[源码与许可说明](https://github.com/longevitywxz/insurance-agentic-rag/blob/main/docs/source-and-license.md)
 
-保险顾问采用用户提供的课程主干，包含原课程产品查询、路由、PDF 解析分块及布局等内容；当前主路径在此基础上适配账号与版本、父子块来源、引文合同、持久恢复与独立条款核验。课程来源没有附独立开源许可，因此完整实现和课程材料不在此分发，不能把课程主干表述为全部独立原创。
+[条款来源记录](docs/evidence/insurance-20261203/sources.json)用于核对知识库语料。[Amazon ESCI](https://github.com/amazon-science/esci-data) 仅用于独立向量索引实验。
 
-新增双角色的程序和故障验证独立记录，不把原单角色成绩直接改成双角色成绩。
+## 终端设备售后诊断
 
-## 项目二：按公开业务思想重新实现
-
-业务思路参考黑马程序员的公开介绍[《基于 Agent Harness 的智能工单项目》](https://mp.weixin.qq.com/s/2_VMPRz1M9Z-zuGOfE_kSQ)。没有取得或复用该文对应课程源码。本项目自行实现学习机故障工单的一条受控闭环：应用事件、后台分析、人工采纳和经验审核。
-
-当前只有内容提取与诊断两个模型角色，未实现原介绍全部五角色、Neo4j、领域微调等内容。文章中的百万用户、问题比例、薪资或生产效果，不是本项目证据。事件是应用 outbox，不是 binlog CDC；Redis 当前仅连通，未参与业务。
-
-## 数据与图像各自证明什么
-
-| 材料 | 来源与用途 |
-|---|---|
-| 保险产品与条款 | 课程历史演示目录与构造教学资料；目录不代表真实报价或条款已全部导入 |
-| 学习机工单、SOP、经验 | 自写教学内容；没有真实客户工单，公共教学知识和本人审核经验分别处理 |
-| 旧电商记录 | 固定教学订单与规则；只属于[历史项目](records/history-20261201.md) |
-| 十万商品向量实验 | [Amazon ESCI 固定版本](https://github.com/amazon-science/esci-data/tree/7916cdf6ab75a462e77f20ab40428a10923998d5)商品和搜索词，[BGE-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)本地编码；属于独立组件性能测量，不是保险/工单语义成绩 |
-| 流程图与 SVG | 为展示整理的技术示意，不作为运行截图 |
-| 当前工单界面截图 | 本轮实际桌面与 390px 手机页面；真实 MySQL/Kafka/Milvus、脚本 Chat 和 hash 模拟向量（固定算法生成，用于验证流程，不代表语义检索效果），页面明确“本地演示”；只证明界面与业务链路，不证明千问诊断质量 |
-| 旧电商界面截图 | 实际旧 React 教学界面；不是当前学习机项目截图，也不是模型质量证明 |
-
-验证摘要依据实现环境保留的分阶段结果、原始模型输出、程序测试、组件连通和独立审查。真实生成、保留输出回放、脚本模型与 hash 向量分别报告。历史内容保留在[历史记录](records/history-20261201.md)，当前分数与边界见[验证摘要](docs/evaluation.md)。
-
-## 2026 年 12 月 10 日公开源码
-
-两个独立仓库 insurance-agentic-rag 与 aftercare-agent-harness 已公开。保险采用自写公开适配，不分发无许可课程包和前端；历史结果与公开树重新验收分开，详情见各仓库 docs/source-and-license.md 与 docs/evaluation.md。
+参考公开的工单处理业务介绍独立实现，未使用课程源码。演示与对照使用合成工单，手册检索、真实模型对照和模拟消息回放的样本范围分别记录。[源码与许可说明](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/source-and-license.md)

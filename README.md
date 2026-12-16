@@ -23,7 +23,7 @@
 
 [操作演示](https://github.com/longevitywxz/aftercare-agent-harness#操作演示)　/　[本地运行](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/quickstart.md)　/　[MCP 与 Skills](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/mcp-skills.md)　/　[公开版评测](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/evaluation.md)
 
-- **角色拆分**　同一本地 Qwen 和 24 张合成工单对照，整单通过数从 6 增至 19，Chat 调用从 21 增至 31 次。[查看历史对照](workorder/README.md)
+- **角色拆分**　同一本地 Qwen 和 24 张合成工单对照，整单通过数从 6 增至 19，Chat 调用从 21 增至 31 次。[查看历史对照](docs/evaluation.md)
 - **故障恢复**　工单与待发事件在同一事务提交。Worker 失去租约后，恢复程序检查外部调用记录，避免在结果未知时自动重发。[执行代码](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/backend/analysis/runtime.py) · [恢复测试](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/tests/test_recovery.py)
 
 ## 实验与资料
@@ -32,4 +32,4 @@
 
 [保险语料与检索实验](docs/insurance-evaluation-20261203.md) · [历史实验索引](docs/evaluation.md) · [资料来源与许可](SOURCES.md)
 
-本仓库保留早期界面、学习笔记和实验记录。最新界面、运行命令及依赖以两个源码仓库为准。保险公开版使用构造条款，未分发课程代码或商业 PDF。
+本仓库仅作两个项目的导航与实验归档。最新界面、运行命令及依赖以两个源码仓库为准。保险公开版使用构造条款，未分发课程代码或商业 PDF。

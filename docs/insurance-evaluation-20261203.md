@@ -119,6 +119,5 @@
 - [检索数值、配置与哈希](evidence/insurance-20261203/retrieval-summary.json)
 - [真实模型数值、调用与哈希](evidence/insurance-20261203/model-summary.json)
 - [官方条款来源清单](evidence/insurance-20261203/sources.json)
-- [面试口述与四个小练习](../learning/insurance-evaluation-practice.md)
 
 逐题原文、供应商原始输出、关闭账本、程序与复核记录保留本地。本展示库不分发条款全文、课程实现、运行凭据或原始模型日志。
