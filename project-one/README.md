@@ -1,5 +1,7 @@
 # 保险顾问 Agent：Agentic RAG 与条款核验
 
+> 历史版本记录 · [查看当前源码与演示](https://github.com/longevitywxz/insurance-agentic-rag) · [返回作品集](../README.md)
+
 **面向等待期、续保和理赔材料咨询，按产品和条款版本检索、核验并展示原文依据。**
 
 [项目首页](../README.md) · [当前架构](../docs/architecture.md) · [验证摘要](../docs/evaluation.md) · [来源说明](../SOURCES.md)

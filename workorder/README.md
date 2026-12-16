@@ -1,5 +1,7 @@
 # 多品类终端设备售后诊断 Agent
 
+> 历史版本记录 · [查看当前源码与演示](https://github.com/longevitywxz/aftercare-agent-harness) · [返回作品集](../README.md)
+
 **面向学习机与联网打印机，建单后异步检索手册并写回建议和依据，客服确认后派单。**
 
 [项目首页](../README.md) · [技术架构](../docs/architecture.md) · [验证摘要](../docs/evaluation.md) · [来源说明](../SOURCES.md) · [面试口述与动手练习](../learning/interview/workorder.md)
