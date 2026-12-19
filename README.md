@@ -1,35 +1,27 @@
-# AI 应用开发作品集 · RAG 与 Agent
+# AI 应用开发作品集
 
-两个项目分别关注两个问题。**保险顾问**如何让每个结论都能回到正确版本的原文？**售后诊断**如何让模型给出建议，同时避免重复处理和过期写回？
+**[保险条款问答](https://github.com/longevitywxz/insurance-agentic-rag)** 关注回答依据，**[设备售后诊断](https://github.com/longevitywxz/aftercare-agent-harness)** 关注模型建议如何进入工单。两个项目均使用 Python、FastAPI 和 LangGraph，支持无密钥本地演示。
 
-两个项目均提供 Python 3.12 源码、独立前端、离线示例和自动化测试。点击下方项目名进入对应仓库，演示无需模型密钥。
+## [ClauseGuard · 保险条款问答](https://github.com/longevitywxz/insurance-agentic-rag)
 
-## 01　[保险顾问 Agentic RAG](https://github.com/longevitywxz/insurance-agentic-rag)
+同一款保险的新版增加了特定门诊保障，旧版保单该怎么答？
 
-用户确认产品版本后，顾问检索等待期、续保或理赔材料条款，核验角色检查条件与引用，页面展示答案和原文页码。
+系统按保单版本检索条款，结合 BM25 和向量召回定位原文。遇到赔付条件和比例分散在两页的情况，系统将两段证据一起交给模型选择，回答可追溯到各自页码。
 
-**Python · FastAPI · LangGraph · Milvus · PostgreSQL**
+在两个构造版本的 **6 个 Qwen 测试用例**中，回答均通过对应的状态、来源和材料规则检查。个人理赔进度查询直接转人工核实。
 
-[操作演示](https://github.com/longevitywxz/insurance-agentic-rag#操作演示)　/　[本地运行](https://github.com/longevitywxz/insurance-agentic-rag/blob/main/docs/quickstart.md)　/　[证据处理代码](https://github.com/longevitywxz/insurance-agentic-rag/blob/main/app/business/insurance_evidence_structure.py)　/　[公开版评测](https://github.com/longevitywxz/insurance-agentic-rag/blob/main/docs/evaluation.md)
+[操作演示](https://github.com/longevitywxz/insurance-agentic-rag#操作演示) · [证据组织代码](https://github.com/longevitywxz/insurance-agentic-rag/blob/main/app/business/insurance_evidence_structure.py) · [评测报告](https://github.com/longevitywxz/insurance-agentic-rag/blob/main/docs/evaluation.md)
 
-- **条款核验**　两页原文都进入了候选，模型仍可能只引用赔付比例。选证前将前提与结论组合，保留各自页码。[查看跨页漏答与错流程复盘](docs/insurance-quality-20261203-r3.md)
-- **检索性能**　独立使用 Amazon ESCI 的 10 万商品、512 条查询对照索引。单并发搜索 P95 从 25.71 降至 4.31 ms，近似结果与精确 Top 10 的 ID 平均重合率为 98.48%。[查看性能与召回取舍](docs/performance.md)
+## [Aftercare · 设备售后诊断](https://github.com/longevitywxz/aftercare-agent-harness)
 
-## 02　[多品类终端设备售后诊断 Agent](https://github.com/longevitywxz/aftercare-agent-harness)
+后台还在分析打印机故障，客服刚补充了排查记录，旧建议还能写回吗？
 
-用户提交学习机或联网打印机故障。受理角色检查缺项，研判角色查找适用手册和历史经验，系统将建议写回工单，客服确认后派单。
+受理 Agent 检查信息是否齐全，研判 Agent 根据设备手册提出建议。后台写回前核对工单版本，拦截过期结果。客服确认后才能采纳建议和派单。
 
-**Python · FastAPI · LangGraph · MCP · MySQL · Kafka · Milvus**
+在 MySQL 与 Kafka 的 **1 万张模拟工单**回放中，2,000 条重复消息未触发额外提取，500 条过期事件全部被拦截。该测试使用模拟提取器，验证消息处理逻辑。
 
-[操作演示](https://github.com/longevitywxz/aftercare-agent-harness#操作演示)　/　[本地运行](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/quickstart.md)　/　[MCP 与 Skills](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/mcp-skills.md)　/　[公开版评测](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/evaluation.md)
+[操作演示](https://github.com/longevitywxz/aftercare-agent-harness#操作演示) · [写回与恢复代码](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/backend/analysis/runtime.py) · [评测报告](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/docs/evaluation.md)
 
-- **角色拆分**　同一本地 Qwen 和 24 张合成工单对照，整单通过数从 6 增至 19，Chat 调用从 21 增至 31 次。[查看历史对照](docs/evaluation.md)
-- **故障恢复**　工单与待发事件在同一事务提交。Worker 失去租约后，恢复程序检查外部调用记录，避免在结果未知时自动重发。[执行代码](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/backend/analysis/runtime.py) · [恢复测试](https://github.com/longevitywxz/aftercare-agent-harness/blob/main/tests/test_recovery.py)
+---
 
-## 实验与资料
-
-上面的索引和角色对照来自历史独立实验。当前源码的离线回放、真实模型专项和基础设施测试各有不同的输入与判定条件，详见各项目评测页。
-
-[保险语料与检索实验](docs/insurance-evaluation-20261203.md) · [历史实验索引](docs/evaluation.md) · [资料来源与许可](SOURCES.md)
-
-本仓库仅作两个项目的导航与实验归档。最新界面、运行命令及依赖以两个源码仓库为准。保险公开版使用构造条款，未分发课程代码或商业 PDF。
+[历史实验记录](docs/evaluation.md) · [资料来源与许可](SOURCES.md)
