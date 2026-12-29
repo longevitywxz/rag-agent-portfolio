@@ -1,5 +1,7 @@
 # AI 应用开发作品集
 
+**[3.2 · 任务规划与经验记忆](docs/agent-memory.md)**　同一条历史经验如何改变下一次排查顺序？查看工作台截图、模型工具选择与模拟对照。
+
 **[新版工作台 · 产品截图和验收范围](docs/workbenches.md)**　ClauseGuard 增加材料补交与复核。ServicePilot 增加双账号审批、诊断反馈和工单分析。新版源码私有，以下链接是保留的早期公开版本。
 
 **[保险条款问答](https://github.com/longevitywxz/insurance-agentic-rag)** 关注回答依据，**[设备售后诊断](https://github.com/longevitywxz/aftercare-agent-harness)** 关注模型建议如何进入工单。两个项目均使用 Python、FastAPI 和 LangGraph，支持无密钥本地演示。
